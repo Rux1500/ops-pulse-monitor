@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <title>Ops Pulse Monitor — production health dashboard</title>
+  <meta name="description" content="SRE-style operations monitor for portfolio VPS services: systemd status, HTTP latency, incident summary." />
+  <meta property="og:title" content="Ops Pulse Monitor" />
+  <meta property="og:description" content="Production health, latency and incident overview for VPS services." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="/static/styles.css?v=20260505-i18n" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="hero">
+      <div class="mesh" aria-hidden="true"></div>
+      <nav>
+        <a class="brand" href="#top" aria-label="Ops Pulse Monitor">
+          <span class="brand-mark">op</span>
+          <span>ops · pulse · monitor</span>
+        </a>
+        <div class="nav-actions">
+          <button class="nav-btn" id="refreshBtn" type="button" data-i18n="refresh">Refresh</button>
+          <button class="nav-btn" id="langToggle" type="button">RU</button>
+          <button class="nav-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
+          <span class="status" id="status">live</span>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot dot-mint"></span><span data-i18n="eyebrow">Production observability</span></p>
+          <h1><span data-i18n="heroTitleA">Know what is</span> <span class="text-gradient-vc" data-i18n="heroTitleB">down before users do.</span></h1>
+          <p class="subtitle" data-i18n="heroSubtitle">A compact SRE dashboard for VPS services: whitelisted systemd units, HTTP checks, latency, degraded states and incident summaries.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#dashboard" data-i18n="viewDashboard">View health</a>
+            <a class="button" href="/docs" target="_blank" rel="noreferrer" data-i18n="apiDocs">API docs</a>
+          </div>
+        </div>
+        <aside class="score-card">
+          <p class="eyebrow" data-i18n="fleetScore">Fleet score</p>
+          <strong id="score">--</strong>
+          <span id="scoreLabel">Loading</span>
+          <div class="score-track"><span id="scoreFill"></span></div>
+          <p class="muted" id="generatedAt">—</p>
+        </aside>
+      </section>
+    </header>
+
+    <main id="dashboard">
+      <section class="stats" id="stats"></section>
+
+      <section class="workspace">
+        <article class="card span-7">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="services">Services</p>
+              <h2 data-i18n="systemdState">Systemd state</h2>
+            </div>
+            <span class="meta-pill" id="serviceRatio">--</span>
+          </div>
+          <div class="service-list" id="servicesList"></div>
+        </article>
+
+        <article class="card span-5 accent-card">
+          <p class="eyebrow" data-i18n="incidents">Incidents</p>
+          <h2 data-i18n="incidentFeed">Incident feed</h2>
+          <div class="incident-list" id="incidentsList"></div>
+        </article>
+
+        <article class="card span-12">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="endpoints">Endpoints</p>
+              <h2 data-i18n="latencyMap">HTTP latency map</h2>
+            </div>
+            <span class="meta-pill" id="endpointRatio">--</span>
+          </div>
+          <div class="endpoint-grid" id="endpointsGrid"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="brand-foot"><span class="brand-mark">op</span><span>© <span id="year"></span> · ops pulse monitor</span></span>
+      <span class="footer-meta">FastAPI · systemd · HTTP checks</span>
+    </footer>
+  </div>
+
+  <script id="initial-data" type="application/json">__INITIAL_DATA__</script>
+  <script src="/static/app.js?v=20260505-i18n"></script>
+</body>
+</html>
